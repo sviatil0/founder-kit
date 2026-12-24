@@ -17,6 +17,8 @@
 
 <b>Make Claude Code ship like a senior engineering team, when your whole team is you.</b>
 
+<sub>Built by <a href="https://oleksiienko.dev">Stefan Oleksiienko</a> for the founders of Innovation Sprint Lab.</sub>
+
 </div>
 
 ```
@@ -214,7 +216,6 @@ plugins/founder-kit/              the plugin itself
   skills/                         six skills, one directory each
 templates/                        CLAUDE.md + settings.json to copy into your repo
 THIRD_PARTY.md                    tiered ecosystem guide with exact install commands
-docs/superpowers/                 design spec and implementation plan
 ```
 
 </details>
@@ -228,4 +229,4 @@ branch. Skills that assume one person's machine do not merge.
 
 ## License
 
-MIT, see [LICENSE](./LICENSE). Use it, fork it, strip out the parts you do not want.
+MIT, see [LICENSE](./LICENSE). Copyright (c) 2026 Stefan Oleksiienko. Use it, fork it, strip out the parts you do not want.
