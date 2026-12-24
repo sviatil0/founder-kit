@@ -1,6 +1,6 @@
 ---
 name: engineering-standards
-description: Engineering standards for a Next.js App Router, TypeScript, Supabase/Postgres, Vercel product. Covers module boundaries, naming, boundary validation with zod, Supabase RLS and key discipline, safe migrations, React and Server Component habits, resilience, structured logging, secrets hygiene, an OWASP-grounded security baseline, test discipline, stack consistency, and Conventional Commits. Fires on any code writing, so use it whenever you are about to write, refactor, review, or extend code, even a one-line change, and whenever starting a feature, a bug fix, or a refactor. Use when the user says "make this production-grade", "follow project style", "do this properly", "review this before I ship", "add an API route", "write the migration", or "why is this breaking in production". Use when touching user input, auth, a database schema, an env var, a webhook, or a third-party API; when adding a dependency; and when a code review flags a pattern violation.
+description: Engineering standards for a Next.js App Router, TypeScript, Supabase/Postgres, Vercel product. Covers module boundaries, naming, boundary validation with zod, Supabase RLS and key discipline, safe migrations, React and Server Component habits, resilience, structured logging, secrets hygiene, an OWASP-grounded security baseline, test discipline, stack consistency, and Conventional Commits. Fires on any code writing, so use it whenever you are about to write, refactor, review, or extend code, even a one-line change, and whenever starting a feature, a bug fix, or a refactor. Use when the user says "make this production-grade", "follow project style", "do this properly", "review this before I ship", "add an API route", "write the migration", or "why is this breaking in production". Use when touching user input, auth, a database schema, an env var, a webhook, or a third-party API; when adding a dependency; and when a code review flags a pattern violation. Also carries field notes from the Innovation Sprint Lab lecture series: git and pull request workflow, Agile and Scrum sprints, building with AI agents, testing, Docker, MCP servers, and communicating with non-technical stakeholders. Use when planning or sizing a sprint, running agents in parallel, writing a Dockerfile, building an MCP server, or writing an update or estimate for a non-technical person.
 ---
 
 # Engineering standards (Next.js App Router, TypeScript, Supabase, Vercel)
@@ -425,6 +425,37 @@ git commit -m "fixes + some cleanup"
 git commit -m "fix(invoices): exclude voided rows from the dashboard total"
 ```
 
+## 15. Field notes from the Innovation Sprint Lab lectures
+
+These references distill JP Burford's fall 2026 Innovation Sprint Lab lecture series,
+"Shipping Code in the Age of AI", shared publicly with his permission. Each file credits the
+lecture and links the original slides. None of them load by default: read the one that matches
+the task.
+
+| Read | When the task involves | Original slides |
+|---|---|---|
+| `references/isl-lectures/01-github-pull-request-workflow.md` | repo setup, branching, committing, opening or merging a PR, choosing a merge type | [Sep 8](https://innovationsprintlab.com/slides/2026-09-08-shipping-code-in-the-age-of-ai.pdf) |
+| `references/isl-lectures/02-agile-and-scrum.md` | sprints, the backlog, T-shirt sizing, priorities, ceremonies | [Sep 15](https://innovationsprintlab.com/slides/2026-09-15-agile-project-management.pdf) |
+| `references/isl-lectures/03-building-with-ai-tools.md` | prompting and steering an AI coding assistant, MVP-first trade-offs, worktrees, the issue board | [Sep 22](https://innovationsprintlab.com/slides/2026-09-22-modern-ai-tooling.pdf) |
+| `references/isl-lectures/04-scrum-with-ai-and-agent-teams.md` | running several agents, overnight runs, the multi-merge routine, automating the sprint | [Sep 29](https://innovationsprintlab.com/slides/2026-09-29-modern-ai-tooling-part-2.pdf) |
+| `references/isl-lectures/05-testing-fundamentals.md` | choosing a test layer, mocking, integration and end to end tests, testing AI-written code | [Oct 6](https://innovationsprintlab.com/slides/2026-10-06-testing-fundamentals.pdf) |
+| `references/isl-lectures/06-communicating-with-stakeholders.md` | updates, demos, estimates and bad news for non-technical people | [Oct 27](https://innovationsprintlab.com/slides/2026-10-27-communicating-with-stakeholders.pdf) |
+| `references/isl-lectures/07-practical-docker.md` | Dockerfiles, local Postgres, compose, devcontainers, services that do not fit serverless | [Nov 3](https://innovationsprintlab.com/slides/2026-11-03-practical-docker.pdf) |
+| `references/isl-lectures/08-model-context-protocol.md` | building, wiring or reviewing an MCP server and its tools | [Dec 1](https://innovationsprintlab.com/slides/2026-12-01-model-context-protocol.pdf) |
+
+How they fit the numbered rules:
+
+- Where a lecture and a rule above differ on security, secrets, data or migrations (§4, §5, §6,
+  §10, §11), the rule above wins. The lectures' speed-first advice (ship the MVP, accept tracked
+  debt until users validate the idea, file 03) covers everything else in a prototype.
+- Frequent waypoint commits (file 01) and one logical change per commit (§14) meet at the
+  squash merge: the squashed commit is the logical change and gets the §14 title.
+- The lectures use three branch tiers: `main` for production, `dev` for integration, short-lived
+  feature branches. In a repo that follows them, feature PRs target `dev`, `dev` is promoted to
+  `main` with a merge commit, and the ship-flow skill's `main` reads as `dev`.
+- Verify that a boundary mock was called only when the call is itself the behavior (file 05).
+  Otherwise assert outcomes, as §12 says.
+
 ---
 
 ## Applying this skill
@@ -444,6 +475,11 @@ When a task lands, scan it for which rules are in play:
 | Adding a dependency | §13 check what exists first, then justify the addition out loud |
 | Production is misbehaving | §9 structured logs and the request id first, then reproduce with a failing test (§12) |
 | Writing the commit or the PR | §14 Conventional Commits; pair with the pr-writer skill for the body |
+| Planning a sprint, sizing or ordering issues | §15 files 02 and 04 |
+| Running agents in parallel or overnight | §15 files 03 and 04: a worktree per agent, an approved plan and tests first, a human reviews before merge |
+| Writing a Dockerfile or local dev services | §15 file 07, §10 no secrets in image layers |
+| Building or wiring an MCP server | §15 file 08, plus §4 validation and §11 per-resource authorization |
+| Writing an update, demo or estimate for a non-technical person | §15 file 06 |
 
 Apply the rules in the code rather than lecturing the user about them. Surface a rule only when
 there is a real trade-off to decide ("I put the totals math in a pure module so it can be tested

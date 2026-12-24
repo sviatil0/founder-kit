@@ -55,7 +55,7 @@ You do not learn new commands. You talk the way you already talk, and Claude beh
 |---|---|---|
 | "add Stripe billing" | 400 lines appear on main | an issue with acceptance criteria, a plan you approve, a branch, a reviewable PR |
 | "just quickly add a field" | it just quickly adds a field | the same discipline, sized down; "quickly" is how prod breaks |
-| "is this safe to ship?" | a shrug in prose | checked against a 14-section rulebook: input validation, row-level security, migration safety, secrets |
+| "is this safe to ship?" | a shrug in prose | checked against a 15-section rulebook: input validation, row-level security, migration safety, secrets |
 | "write the PR" | "This PR makes changes to improve the app" | a body with a summary, the actual test output, and an honest checklist |
 | a sales call ends | notes you never reopen | a password-locked brief on Vercel: their pains, the people involved, what was agreed, next steps |
 | "should we build X?" | confident guessing | a sharpened question, sources fetched and cross-checked, a cited report with confidence levels |
@@ -78,7 +78,7 @@ If those three land, you have the idea. Everything below is reference.
 | | Skill | What it does | Say something like |
 |---|---|---|---|
 | 🚢 | `ship-flow` | Keeps every change on the issue, plan, branch, PR, merge path, sized for a tiny team. | "let's start the billing feature", "just quickly add a field", "open a PR for this" |
-| 📐 | `engineering-standards` | The rulebook Claude checks code against: boundaries, zod validation, Supabase RLS, migration safety, React habits, logging, secrets, tests. | "follow the project style", "make this production grade", "is this safe to ship" |
+| 📐 | `engineering-standards` | The rulebook Claude checks code against: boundaries, zod validation, Supabase RLS, migration safety, React habits, logging, secrets, tests. Plus field notes from JP Burford's Innovation Sprint Lab lectures: git and PRs, Scrum, building with AI agents, testing, Docker, MCP, talking to stakeholders. | "follow the project style", "make this production grade", "is this safe to ship" |
 | 📝 | `pr-writer` | PR titles and bodies that pass review and CI the first time, with honest checklists. | "write the PR", "my PR is blocked on the description", "summarize this branch" |
 | 🤝 | `meeting-brief` | Turns any call transcript into a password-locked brief deployed on Vercel: pains, people, agreements, action items. | "build a brief from our call", "turn this transcript into something I can share" |
 | 🔍 | `deep-research` | Sharpens a vague research request against a rubric, then fans out, verifies claims, and returns a cited report. | "research this properly", "I need a sourced report on the market", "/deep-research" |
@@ -226,6 +226,13 @@ Issues and pull requests are welcome at https://github.com/sviatil0/founder-kit.
 for skill changes: a skill's `description` must name at least three concrete phrasings a user
 would actually say, and any credential must be an env var with a graceful missing-credential
 branch. Skills that assume one person's machine do not merge.
+
+## Credits
+
+The lecture notes in `engineering-standards/references/isl-lectures/` distill JP Burford's fall 2026
+Innovation Sprint Lab series, "Shipping Code in the Age of AI", shared with his permission. The
+original slides are posted on the [Innovation Sprint Lab site](https://innovationsprintlab.com), and each
+lecture file links its own deck.
 
 ## License
 
